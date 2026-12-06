@@ -101,7 +101,8 @@ Comparison with the paper (Table I, 500 replanning tasks per density, i7-8550U):
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/ICRA/2020/repos/HKUST-Aerial-Robotics__Fast-Planner
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/HKUST-Aerial-Robotics__Fast-Planner.git
+cd HKUST-Aerial-Robotics__Fast-Planner
 docker build --progress=plain -t osrr/hkust-aerial-robotics__fast-planner:demo .
 docker run --rm --name osrr_fastplanner -e ROS_DOMAIN_ID=218 osrr/hkust-aerial-robotics__fast-planner:demo   # 3 seeds x {topo,kino}, ~2.5 min
 docker run --rm --name osrr_fastplanner -e ROS_DOMAIN_ID=218 -e SEEDS="1 2 3 4 5 6 7 8 9 10" \
