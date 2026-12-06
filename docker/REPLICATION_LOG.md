@@ -10,17 +10,17 @@ ros: ROS 1 Melodic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/monitor.py, docker/summarize.py, docker/launch/bench.launch
 base_image: osrf/ros:melodic-desktop-full-bionic
-gpu_required: no
+gpu_required: "no"
 data: synthetic (seeded random-forest maps from the bundled uav_simulator)
 demo: headless closed-loop flights (-19,0,1)->(19,0,1) through 100 pillars + 100 rings in a 40x20x5 m map, CPU pcl_render sensing, topo_replan (ICRA 20) vs kino_replan (RA-L 19) on the same seeded maps
 run_command: docker build --progress=plain -t osrr/hkust-aerial-robotics__fast-planner:demo . && docker run --rm --name osrr_fastplanner -e ROS_DOMAIN_ID=218 [-e SEEDS="1 2 3 4 5 6 7 8 9 10"] osrr/hkust-aerial-robotics__fast-planner:demo
 result: success
-result_detail: 10 seeded maps: topo_replan reached goal 10/10 collision-free (min clearance 0.30 m, 14.5 s, topo search 6.3 ms + parallel opt 5.0 ms, 3.75 distinct paths) vs kino_replan baseline 6/10; [demo] RESULT: PASS
+result_detail: "10 seeded maps: topo_replan reached goal 10/10 collision-free (min clearance 0.30 m, 14.5 s, topo search 6.3 ms + parallel opt 5.0 ms, 3.75 distinct paths) vs kino_replan baseline 6/10; [demo] RESULT: PASS"
 fixes: NLopt 2.7.1 built from source with CMake 3.10 syntax; random_forest map seed patched in image copy (FP_MAP_SEED); headless launch without RViz; controller mass 0.74 vs simulated 0.98 overridden (drone hovered 0.38 m low); scripted take-off before goal (drone otherwise drops to the ground before the first command)
 image_size: 2.95 GB
 build_minutes: 3
 work_minutes: 35
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
