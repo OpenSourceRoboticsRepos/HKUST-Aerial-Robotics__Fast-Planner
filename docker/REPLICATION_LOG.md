@@ -110,7 +110,8 @@ fine resolutions dropping at 1.0 m, smoother results at fine grids, and velociti
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/RAL/2019/repos/HKUST-Aerial-Robotics__Fast-Planner
+git clone -b osrr-replication-ral2019 https://github.com/OpenSourceRoboticsRepos/HKUST-Aerial-Robotics__Fast-Planner.git
+cd HKUST-Aerial-Robotics__Fast-Planner
 docker build --progress=plain -t osrr/hkust-aerial-robotics__fast-planner:ral2019 .
 docker run --rm --name osrr_fastplanner_ral19 -e ROS_DOMAIN_ID=258 osrr/hkust-aerial-robotics__fast-planner:ral2019     # 5 seeds, res 0.1, ~2.5 min
 docker run --rm --name osrr_fastplanner_ral19 -e ROS_DOMAIN_ID=258 -e SEEDS="1 2 3 4 5 6 7 8 9 10" -e RES="0.04 0.1 0.2 1.0" \
