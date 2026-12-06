@@ -1,0 +1,65 @@
+<!-- Headless kino_replan benchmark launch (RA-L 2019 replication).
+     Same nodes/parameters as plan_manage/launch/kino_replan.launch (kino_algorithm.xml: kinodynamic A*
+     + B-spline optimisation + iterative time adjustment), without RViz.
+     Map: upstream kino_replan.launch default random forest, 40x20x5 m, 150 pillars + 10 rings, vmax 3, amax 2.
+     res_astar overrides search/resolution_astar (primitive-pruning grid, the "Res." column of the paper's Table I).
+     Map seed comes from env FP_MAP_SEED (patched into random_forest at image build). -->
+<launch>
+  <arg name="max_vel" default="3.0"/>
+  <arg name="max_acc" default="2.0"/>
+  <arg name="c_num" default="10"/>
+  <arg name="p_num" default="150"/>
+  <arg name="res_astar" default="0.1"/>
+  <!-- simulator.xml sets so3_control mass 0.74 while the simulated quadrotor has mass 0.98 (Quadrotor.cpp):
+       ctrl_mass:=0.74 reproduces the upstream behaviour; default 0.98 matches the plant. -->
+  <arg name="ctrl_mass" default="0.98"/>
+  <arg name="map_size_x" value="40.0"/>
+  <arg name="map_size_y" value="20.0"/>
+  <arg name="map_size_z" value=" 5.0"/>
+  <arg name="odom_topic" value="/state_ukf/odom" />
+
+  <include file="$(find plan_manage)/launch/kino_algorithm.xml">
+    <arg name="map_size_x_" value="$(arg map_size_x)"/>
+    <arg name="map_size_y_" value="$(arg map_size_y)"/>
+    <arg name="map_size_z_" value="$(arg map_size_z)"/>
+    <arg name="odometry_topic" value="$(arg odom_topic)"/>
+    <arg name="camera_pose_topic" value="/pcl_render_node/camera_pose"/>
+    <arg name="depth_topic" value="/pcl_render_node/depth"/>
+    <arg name="cloud_topic" value="/pcl_render_node/cloud"/>
+    <arg name="cx" value="321.04638671875"/>
+    <arg name="cy" value="243.44969177246094"/>
+    <arg name="fx" value="387.229248046875"/>
+    <arg name="fy" value="387.229248046875"/>
+    <arg name="max_vel" value="$(arg max_vel)" />
+    <arg name="max_acc" value="$(arg max_acc)" />
+    <arg name="flight_type" value="1" />
+    <arg name="point_num" value="1" />
+    <arg name="point0_x" value="19.0" /> <arg name="point0_y" value="0.0" /> <arg name="point0_z" value="1.0" />
+    <arg name="point1_x" value="0.0" />  <arg name="point1_y" value="0.0" /> <arg name="point1_z" value="1.0" />
+    <arg name="point2_x" value="0.0" />  <arg name="point2_y" value="0.0" /> <arg name="point2_z" value="1.0" />
+  </include>
+  <param name="/fast_planner_node/search/resolution_astar" value="$(arg res_astar)" type="double"/>
+
+  <node pkg="plan_manage" name="traj_server" type="traj_server" output="screen">
+    <remap from="/position_cmd" to="planning/pos_cmd"/>
+    <remap from="/odom_world" to="$(arg odom_topic)"/>
+    <param name="traj_server/time_forward" value="1.5" type="double"/>
+  </node>
+
+  <node pkg="waypoint_generator" name="waypoint_generator" type="waypoint_generator" output="screen">
+    <remap from="~odom" to="$(arg odom_topic)"/>
+    <remap from="~goal" to="/move_base_simple/goal"/>
+    <remap from="~traj_start_trigger" to="/traj_start_trigger" />
+    <param name="waypoint_type" value="manual-lonely-waypoint"/>
+  </node>
+
+  <include file="$(find plan_manage)/launch/simulator.xml">
+    <arg name="map_size_x_" value="$(arg map_size_x)"/>
+    <arg name="map_size_y_" value="$(arg map_size_y)"/>
+    <arg name="map_size_z_" value="$(arg map_size_z)"/>
+    <arg name="c_num" value="$(arg c_num)"/>
+    <arg name="p_num" value="$(arg p_num)"/>
+    <arg name="odometry_topic" value="$(arg odom_topic)" />
+  </include>
+  <param name="/so3_control/mass" value="$(arg ctrl_mass)"/>
+</launch>
