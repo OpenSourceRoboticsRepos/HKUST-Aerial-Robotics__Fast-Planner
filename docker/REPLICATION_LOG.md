@@ -10,17 +10,17 @@ ros: ROS 1 Melodic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/monitor.py, docker/summarize.py, docker/patch_ground.sh, docker/launch/bench.launch
 base_image: osrf/ros:melodic-desktop-full-bionic
-gpu_required: no
+gpu_required: "no"
 data: synthetic (seeded random-forest maps from the bundled uav_simulator)
 demo: headless closed-loop kino_replan flights (-19,0,1)->(19,0,1) through 150 pillars + 10 rings (40x20x5 m, vmax 3, amax 2), CPU pcl_render sensing, sweep over kinodynamic-search resolution 0.04/0.1/0.2/1.0 m (paper Table I)
 run_command: docker build --progress=plain -t osrr/hkust-aerial-robotics__fast-planner:ral2019 . && docker run --rm --name osrr_fastplanner_ral19 -e ROS_DOMAIN_ID=258 [-e SEEDS="1 2 3 4 5 6 7 8 9 10" -e RES="0.04 0.1 0.2 1.0"] osrr/hkust-aerial-robotics__fast-planner:ral2019
 result: success
-result_detail: kino_replan res 0.1: 10/10 seeded maps reached collision-free (17.3 s, 41.8 m, planning 1.63 ms = search 0.24 + B-spline opt 1.38 + time adjust 0.01 ms); res sweep 0.04/0.1/0.2/1.0 m: 10/10/10/9 reached, search success 100/100/100/92.9%; upstream world without floor 8/10/10/10; default run 5/5 [demo] RESULT: PASS
+result_detail: "kino_replan res 0.1: 10/10 seeded maps reached collision-free (17.3 s, 41.8 m, planning 1.63 ms = search 0.24 + B-spline opt 1.38 + time adjust 0.01 ms); res sweep 0.04/0.1/0.2/1.0 m: 10/10/10/9 reached, search success 100/100/100/92.9%; upstream world without floor 8/10/10/10; default run 5/5 [demo] RESULT: PASS"
 fixes: same image build as the ICRA 2020 replication (NLopt 2.7.1 with CMake 3.10 syntax; random_forest seed via FP_MAP_SEED); headless launch without RViz; controller mass 0.74 vs simulated 0.98 overridden; scripted take-off; optional ground plane in the simulated world (GROUND=1, default) because the planner otherwise routes below the simulator floor
 image_size: 2.97 GB
 build_minutes: 1
 work_minutes: 50
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
